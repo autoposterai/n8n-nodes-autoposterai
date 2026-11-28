@@ -1,0 +1,9 @@
+{
+	"node": "n8n-nodes-autoposterai.autoPosterAi",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Marketing & Content"],
+	"resources": {
+		"primaryDocumentation": [{ "url": "https://github.com/autoposterai/n8n-nodes-autoposterai#readme" }]
+	}
+}

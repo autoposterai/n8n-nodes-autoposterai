@@ -32,6 +32,44 @@ Starts a workflow when a post is **published** or **fails**. The node registers 
 
 Each item contains `event`, `id`, `accountId`, `text`, `state`, `scheduledAt`, `postedAt`, `postLink`, `errorMessage`.
 
+## Usage example: schedule a post
+
+Add an **Auto Poster AI** node and set:
+
+| Parameter | Value |
+| --- | --- |
+| Resource | Post |
+| Operation | Create |
+| Account Names or IDs | `telegram: Auto Poster AI` (pick one or more from the list) |
+| Caption | `Our winter collection is live. Take a look!` |
+| Publish Mode | Schedule |
+| Scheduled Time | `2026-12-05 09:00` |
+| Media URLs | `https://example.com/winter.jpg` (optional) |
+
+Run the node. It returns one item:
+
+```json
+{
+  "success": true,
+  "postIds": ["78a1b4cd-2c29-4555-a9ad-8ab9edb84705"],
+  "status": "scheduled",
+  "scheduledAt": "2026-12-05T14:00:00.000Z",
+  "timezone": "America/New_York",
+  "message": "Post successfully scheduled for 2026-12-05T14:00:00.000Z (America/New_York)!",
+  "preview": {
+    "accounts": ["telegram (@autopostergroup)"],
+    "text": "Our winter collection is live. Take a look!",
+    "mediaCount": 1
+  }
+}
+```
+
+`scheduledAt` is returned in UTC. `postIds` holds one ID per selected account; pass an ID to **Post → Get** to read its status and live link, or to **Post → Delete** to remove it.
+
+To react when the post goes out, start a second workflow with the **Auto Poster AI Trigger** node set to **Post Published** and send `{{ $json.postLink }}` to Slack, email or a sheet.
+
+To use the node from an AI agent, attach it to an **AI Agent** node as a tool, for example with Resource **Account** and Operation **Get Many**, and ask "list my connected social accounts".
+
 ## Resources
 
 - [Auto Poster AI API reference](https://agent.autoposter.ai/docs)

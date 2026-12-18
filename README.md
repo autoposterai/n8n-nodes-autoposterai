@@ -25,6 +25,16 @@ API access requires a plan that includes the API.
 | Post | Publish Draft | Publish an existing draft. |
 | Post | Delete | Delete a post. |
 | Account | Get Many | List connected social accounts. |
+| Comment | Get Many / Reply / Moderate | Read recent comments, reply publicly, hide, delete or mark read. |
+| Direct Message | Get Many / Get Conversation / Send | Read DM conversations and reply. |
+| Approval | Get Many / Approve / Decline | Handle posts waiting for approval. |
+| Autoposting Flow | Get Many / Create / Set Status / Delete | Daily AI posts, media-folder posts or mirroring another account. |
+| AI Media | Generate Image / Make Shorts / Get Job | Start AI jobs (uses credits), then poll for the result. |
+| Insight | Get | Follower, reach and engagement totals plus top posts. |
+| Competitor | Get Many / Add / Compare | Track Instagram, Facebook and X competitors. |
+| Contact | Search | Find people who commented or messaged you. |
+
+Replying to comments and sending DMs need a key with **Allow direct publishing** turned on.
 
 ### Auto Poster AI Trigger
 
